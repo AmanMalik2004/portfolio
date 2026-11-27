@@ -71,7 +71,7 @@ function App() {
           </a>
 
           <a
-            href="/resume.pdf?v=20261013"
+            href="/resume.pdf?v=20261127"
             target="_blank"
             rel="noreferrer"
             className="bg-ink text-paper px-4 py-2 rounded hover:bg-amber transition-colors"
@@ -93,7 +93,7 @@ function App() {
         </h1>
 
         <p className="font-body text-lg max-w-2xl mt-6 text-ink/80">
-          CS undergrad at FAST-NUCES and Agentic AI Engineer at BizBuddy,
+          CS undergrad at FAST-NUCES and Data Science Intern at 10Pearls,
           building tool-calling LLM agents, RAG systems, and computer vision
           models, and publishing research on what makes agents reliable.
         </p>
@@ -428,10 +428,12 @@ function App() {
         <div className="max-w-3xl space-y-6 text-lg leading-relaxed text-ink/80">
           <p>
             I'm Aman Malik, a Computer Science undergraduate at FAST-NUCES
-            Karachi and an Agentic AI Engineer at BizBuddy, where I
-            build production LLM agents for real business workflows: tool
-            calling, workflow logic, and the reliability safeguards that keep
-            them working.
+            Karachi and a Data Science Intern at 10Pearls, where I'm building
+            AgentWeather, a weather and air-quality forecasting system with a
+            multi-agent layer for alerts and drift monitoring. Before that I
+            was an Agentic AI Engineer at BizBuddy, building production LLM
+            agents for restaurant ordering: tool calling, workflow logic, and
+            the reliability safeguards that keep them working.
           </p>
 
           <p>
