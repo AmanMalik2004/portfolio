@@ -22,6 +22,8 @@ export const publications = [{
             { label: "LLM-orchestrated multi-agent", value: "74.44%" },
             { label: "Deterministic multi-agent", value: "93.33%" },
         ],
+        highlight: "LLM-orchestrated multi-agent",
+        handNote: "letting an LLM coordinate cost 20 points",
     },
     {
         title: "Beyond Prompt Engineering: A Controlled Evaluation of Deterministic Guardrails in a Transactional LLM Agent",
@@ -34,6 +36,8 @@ export const publications = [{
             { label: "Prompt/context-only", value: "70%" },
             { label: "Deterministic tool/workflow", value: "90%" },
         ],
+        highlight: "Deterministic tool/workflow",
+        handNote: "promising, not proven (yet)",
         note: "20 scenarios · exact two-sided McNemar p = 0.125 · exploratory, not statistically conclusive.",
     },
 ];
