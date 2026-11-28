@@ -3,8 +3,14 @@ import { useEffect, useRef } from "react";
 // A drifting field of monospace characters behind the hero. Density comes from a few
 // overlapping sine waves; the cursor heats up the glyphs around it.
 const RAMP = " .,:;-=+*#%";
-const INK = "rgba(20, 20, 19, 0.30)";
-const HOT = "#ff5b1f";
+
+// Colours come from the active palette's CSS variables.
+function readColours() {
+  const css = getComputedStyle(document.documentElement);
+  const ink = css.getPropertyValue("--ink-rgb").trim() || "20 20 19";
+  const hot = css.getPropertyValue("--hot-rgb").trim() || "255 91 31";
+  return { ink: `rgb(${ink} / 0.30)`, hot: `rgb(${hot})` };
+}
 
 const smooth = (a, b, x) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
@@ -29,6 +35,7 @@ export default function GlyphField() {
     let visible = true;
     const mouse = { x: 0, y: 0, tx: 0, ty: 0, s: 0, ts: 0, seen: false };
     const hot = [];
+    let colours = readColours();
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -56,7 +63,7 @@ export default function GlyphField() {
       const radius2 = (narrow ? 80 : 140) ** 2;
       hot.length = 0;
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = INK;
+      ctx.fillStyle = colours.ink;
 
       for (let j = 0; j < rows; j++) {
         const ny = j / rows;
@@ -89,7 +96,7 @@ export default function GlyphField() {
         }
       }
 
-      ctx.fillStyle = HOT;
+      ctx.fillStyle = colours.hot;
       for (let n = 0; n < hot.length; n += 3) ctx.fillText(RAMP[hot[n]], hot[n + 1], hot[n + 2]);
     };
 
@@ -120,6 +127,10 @@ export default function GlyphField() {
     };
     const onLeave = () => (mouse.ts = 0);
     const onVisibility = () => (document.hidden ? stop() : start());
+    const onPalette = () => {
+      colours = readColours();
+      draw(performance.now());
+    };
 
     resize();
     draw(0);
@@ -143,6 +154,7 @@ export default function GlyphField() {
     window.addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("palettechange", onPalette);
     start();
 
     return () => {
@@ -152,6 +164,7 @@ export default function GlyphField() {
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("palettechange", onPalette);
     };
   }, []);
 

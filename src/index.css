@@ -17,12 +17,19 @@
 }
 
 :root {
-  --paper: #efebe2;
+  /* "Signal", the default palette. Other palettes live under [data-theme] further down. */
+  --paper-rgb: 239 235 226;
+  --ink-rgb: 20 20 19;
+  --hot-rgb: 255 91 31;
+  --on-hot-rgb: 20 20 19;
   --paper-2: #e6e1d5;
-  --ink: #141413;
-  --hot: #ff5b1f;
-  --muted: rgb(20 20 19 / 0.6);
-  --rule: rgb(20 20 19 / 0.16);
+  --hot-inv: var(--hot); /* accent used inside the inverted (research) section */
+  --paper: rgb(var(--paper-rgb));
+  --ink: rgb(var(--ink-rgb));
+  --hot: rgb(var(--hot-rgb));
+  --on-hot: rgb(var(--on-hot-rgb));
+  --muted: rgb(var(--ink-rgb) / 0.6);
+  --rule: rgb(var(--ink-rgb) / 0.16);
   --gutter: clamp(16px, 4.5vw, 64px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
@@ -51,7 +58,7 @@ body {
 
 ::selection {
   background: var(--hot);
-  color: var(--ink);
+  color: var(--on-hot);
 }
 
 :focus-visible {
@@ -92,7 +99,7 @@ body {
   top: 12px;
   z-index: 200;
   background: var(--hot);
-  color: var(--ink);
+  color: var(--on-hot);
   padding: 8px 12px;
   transform: translateY(-160%);
 }
@@ -152,12 +159,12 @@ body {
   height: 7px;
   border-radius: 50%;
   background: var(--hot);
-  box-shadow: 0 0 0 0 rgb(255 91 31 / 0.6);
+  box-shadow: 0 0 0 0 rgb(var(--hot-rgb) / 0.6);
   animation: pulse 2s infinite;
 }
 @keyframes pulse {
-  70% { box-shadow: 0 0 0 9px rgb(255 91 31 / 0); }
-  100% { box-shadow: 0 0 0 0 rgb(255 91 31 / 0); }
+  70% { box-shadow: 0 0 0 9px rgb(var(--hot-rgb) / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--hot-rgb) / 0); }
 }
 
 .scribble {
@@ -293,7 +300,7 @@ body {
 .pill-hot {
   background: var(--hot);
   border-color: var(--hot);
-  color: var(--ink);
+  color: var(--on-hot);
 }
 
 /* ---------- loader ---------- */
@@ -378,7 +385,7 @@ body {
 }
 .nav.on-hot {
   mix-blend-mode: normal;
-  color: var(--ink);
+  color: var(--on-hot);
 }
 .nav-inner {
   display: flex;
@@ -694,6 +701,7 @@ body {
   z-index: 2;
   overflow: hidden;
   background: var(--hot);
+  color: var(--on-hot);
   border-block: 1.5px solid var(--ink);
   padding-block: 14px;
   width: 110vw;
@@ -814,7 +822,7 @@ body {
     transform: translateX(16px);
   }
   .work-head:hover .work-kind {
-    color: rgb(239 235 226 / 0.6);
+    color: rgb(var(--paper-rgb) / 0.6);
   }
   .work-head:hover .work-idx {
     color: var(--hot);
@@ -976,14 +984,16 @@ body {
 /* ---------- research (the dark bit) ---------- */
 
 .research {
+  overflow-x: clip;
   background: var(--ink);
   color: var(--paper);
-  --muted: rgb(239 235 226 / 0.58);
-  --rule: rgb(239 235 226 / 0.16);
+  --muted: rgb(var(--paper-rgb) / 0.58);
+  --rule: rgb(var(--paper-rgb) / 0.16);
+  --hot: var(--hot-inv);
   padding-block: clamp(100px, 13vw, 190px);
 }
 .research ::selection {
-  color: var(--ink);
+  color: var(--on-hot);
 }
 .research-lede {
   font-size: clamp(1.4rem, 2.8vw, 2.5rem);
@@ -1061,7 +1071,7 @@ body {
 }
 .paper-meta .tag {
   background: var(--hot);
-  color: var(--ink);
+  color: var(--on-hot);
   padding: 3px 8px;
   margin-bottom: 6px;
 }
@@ -1120,7 +1130,7 @@ body {
 .bar-track {
   grid-column: 1 / -1;
   height: 12px;
-  background: rgb(239 235 226 / 0.08);
+  background: rgb(var(--paper-rgb) / 0.08);
 }
 .bar-fill {
   display: block;
@@ -1153,7 +1163,7 @@ body {
   height: 28px;
   transform: translateY(-6px);
 }
-@media (max-width: 1200px) {
+@media (max-width: 1380px) {
   .bar-note {
     position: static;
     grid-column: 1 / -1;
@@ -1390,7 +1400,7 @@ body {
 .about-text em {
   font-family: var(--font-serif);
   font-style: italic;
-  background: linear-gradient(transparent 62%, rgb(255 91 31 / 0.35) 62%);
+  background: linear-gradient(transparent 62%, rgb(var(--hot-rgb) / 0.35) 62%);
 }
 @media (max-width: 900px) {
   .about {
@@ -1402,19 +1412,19 @@ body {
 
 .contact {
   background: var(--hot);
-  color: var(--ink);
-  --muted: rgb(20 20 19 / 0.65);
+  color: var(--on-hot);
+  --muted: rgb(var(--on-hot-rgb) / 0.65);
   padding-block: 26px clamp(80px, 10vw, 140px);
 }
 .contact ::selection {
-  background: var(--ink);
+  background: var(--on-hot);
   color: var(--hot);
 }
 .contact-top {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid currentColor;
   padding-bottom: 12px;
 }
 .contact-title {
@@ -1447,7 +1457,7 @@ body {
   letter-spacing: -0.035em;
   line-height: 1.05;
   font-variation-settings: "opsz" 96, "wdth" 85;
-  background: linear-gradient(var(--ink), var(--ink)) left bottom / 100% 3px no-repeat;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 3px no-repeat;
   transition: background-size 0.5s var(--ease);
   padding-bottom: 4px;
   word-break: break-all;
@@ -1481,7 +1491,7 @@ body {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  color: rgb(239 235 226 / 0.6);
+  color: rgb(var(--paper-rgb) / 0.6);
 }
 .footer-row a:hover {
   color: var(--hot);
@@ -1497,6 +1507,140 @@ body {
   margin-top: 2vw;
   transform: translateY(12%);
   user-select: none;
+}
+
+
+/* ---------- palettes ---------- */
+
+[data-theme="cobalt"] {
+  --paper-rgb: 238 239 242;
+  --paper-2: #e1e4ec;
+  --ink-rgb: 13 21 38;
+  --hot-rgb: 45 91 255;
+  --on-hot-rgb: 255 255 255;
+}
+[data-theme="riso"] {
+  --paper-rgb: 245 238 230;
+  --paper-2: #ebe1d4;
+  --ink-rgb: 31 26 36;
+  --hot-rgb: 255 72 160;
+  --on-hot-rgb: 31 26 36;
+}
+[data-theme="night"] {
+  --paper-rgb: 16 16 18;
+  --paper-2: #1b1b1f;
+  --ink-rgb: 236 231 220;
+  --hot-rgb: 255 178 36;
+  --on-hot-rgb: 16 16 18;
+  --hot-inv: #b45f06;
+  color-scheme: dark;
+}
+[data-theme="oxblood"] {
+  --paper-rgb: 243 236 228;
+  --paper-2: #e9dfd3;
+  --ink-rgb: 38 14 18;
+  --hot-rgb: 170 22 44;
+  --on-hot-rgb: 243 236 228;
+}
+/* Grain is dark noise multiplied in; on the dark palette flip it so it still shows. */
+[data-theme="night"] .grain {
+  filter: invert(1);
+  mix-blend-mode: screen;
+  opacity: 0.05;
+}
+
+/* ---------- palette picker ---------- */
+
+.palette {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+}
+.palette-toggle,
+.swatch {
+  position: relative;
+  display: block;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
+  transition: transform 0.3s var(--ease);
+}
+.palette-toggle {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.palette-toggle:hover {
+  transform: rotate(-30deg) scale(1.08);
+}
+.palette.is-open .palette-toggle {
+  transform: rotate(180deg);
+}
+.palette-panel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 8px;
+  padding: 6px 8px 6px 12px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform-origin: left center;
+  transform: scaleX(0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.2s;
+}
+.palette.is-open .palette-panel {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+.palette-label {
+  min-width: 56px;
+}
+.palette ul {
+  display: flex;
+  gap: 7px;
+}
+.swatch {
+  width: 22px;
+  height: 22px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25);
+}
+.swatch:hover {
+  transform: scale(1.18);
+}
+.swatch[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+@media print {
+  .palette {
+    display: none;
+  }
+}
+
+/* Smooth colour change when switching palettes (not on first paint). */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    fill 0.45s ease,
+    stroke 0.45s ease !important;
 }
 
 /* ---------- motion off ---------- */

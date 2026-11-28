@@ -10,6 +10,7 @@ import Experience from "./components/Experience";
 import Toolkit from "./components/Toolkit";
 import About from "./components/About";
 import Contact, { Footer } from "./components/Contact";
+import Palette from "./components/Palette";
 
 const INTRO_KEY = "am:intro-seen";
 
@@ -61,6 +62,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <Palette />
       <div className="grain" aria-hidden="true" />
     </>
   );

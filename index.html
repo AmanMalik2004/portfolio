@@ -1,16 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aman Malik · builds LLM agents, then tests them</title>
     <meta name="description" content="Aman Malik: AI engineer and researcher in Karachi. LLM agents, RAG, evaluation, and research on what makes agents reliable." />
-    <meta name="theme-color" content="#efebe2" />
+    <meta name="theme-color" content="#101012" />
     <meta property="og:title" content="Aman Malik" />
     <meta property="og:description" content="I build LLM agents, then I test whether they actually work." />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+        // Night is the default (set on <html> above). A palette the visitor picked wins.
+        try {
+            var p = localStorage.getItem("am:palette");
+            var bg = { signal: "#efebe2", cobalt: "#eeeff2", riso: "#f5eee6", night: "#101012", oxblood: "#f3ece4" };
+            if (p && bg[p]) {
+                if (p === "signal") delete document.documentElement.dataset.theme;
+                else document.documentElement.dataset.theme = p;
+                document.querySelector('meta[name="theme-color"]').setAttribute("content", bg[p]);
+            }
+        } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,300..600,0..100,0..1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
