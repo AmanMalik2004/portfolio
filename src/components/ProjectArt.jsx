@@ -195,7 +195,45 @@ function Fan() {
   );
 }
 
-const ART = { loop: Loop, gate: Gate, lens: Lens, bridge: Bridge, grid: Grid, fan: Fan };
+function Tiles() {
+  // a sheet of satellite tiles, one picked out and labelled
+  const cols = 8;
+  const rows = 5;
+  const size = 22;
+  const ox = 36;
+  const oy = 28;
+  const shade = [
+    [0.5, 0.55, 0.2, 0.15, 0.6, 0.65, 0.25, 0.1],
+    [0.45, 0.2, 0.15, 0.1, 0.55, 0.3, 0.2, 0.15],
+    [0.1, 0.15, 0.6, 0.55, 0.1, 0.15, 0.5, 0.45],
+    [0.2, 0.1, 0.55, 0.65, 0.2, 0.1, 0.4, 0.5],
+    [0.6, 0.5, 0.15, 0.1, 0.45, 0.55, 0.15, 0.2],
+  ];
+  const [pi, pj] = [5, 1];
+  const px = ox + pi * size;
+  const py = oy + pj * size;
+  return (
+    <>
+      {shade.flatMap((row, j) =>
+        row.map((a, i) => (
+          <rect key={`${i}-${j}`} x={ox + i * size} y={oy + j * size} width={size - 2} height={size - 2}
+            className="hot-fill" style={{ opacity: a }} />
+        )),
+      )}
+      <path className="faint draw" pathLength="1"
+        d={`M${ox} ${oy + 3.4 * size} C ${ox + 2 * size} ${oy + 2.6 * size}, ${ox + 4 * size} ${oy + 4.4 * size}, ${ox + cols * size} ${oy + 3.2 * size}`} />
+      <rect x={px - 3} y={py - 3} width={size + 4} height={size + 4} className="node thick" />
+      <path className="hot draw thick" pathLength="1" d={`M${px + size + 2} ${py + size / 2} L 262 ${py + size / 2} L 262 ${oy - 6}`} />
+      <text x="268" y={oy - 2}>forest</text>
+      <text x="268" y={oy + 14} className="faint-text">96% sure</text>
+      <text x={ox} y={oy + rows * size + 26}>
+        64 × 64 px tiles, 10 m / pixel
+      </text>
+    </>
+  );
+}
+
+const ART = { loop: Loop, gate: Gate, lens: Lens, bridge: Bridge, grid: Grid, fan: Fan, tiles: Tiles };
 
 export default function ProjectArt({ kind }) {
   const Art = ART[kind] ?? Loop;

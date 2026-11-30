@@ -34,14 +34,15 @@ export const projects = [
     demo: "https://resume-analyzer-er-ten.vercel.app",
   },
   {
-    name: "LingoBridge",
-    kind: "offline translator",
-    art: "bridge",
+    name: "TerraVision",
+    kind: "satellite land-cover classifier",
+    art: "tiles",
     summary:
-      "Private, offline translation with Meta's NLLB-200, laid out like a bilingual book. Text is translated sentence by sentence and rebuilt with its formatting (subtitles keep their timings), each sentence is checked for lost numbers, links or the wrong script, and corrections go into a translation memory. On FLORES-200, an int8 CTranslate2 build scored higher chrF than the original settings in all four directions tested, about 1.6× faster on a CPU.",
-    metric: "202 languages, offline",
-    stack: ["Python", "NLLB-200", "CTranslate2", "FastAPI", "FLORES-200"],
-    github: "https://github.com/AmanMalik2004/LingoBridge",
+      "Classifies Sentinel-2 satellite tiles into ten land-cover types. I trained a small CNN from scratch and compared it with fine-tuned ResNet18 and Vision Transformer models on 4,050 held-out tiles. Retraining the same network with augmentation and a better schedule took it from 80.4% to 96.0% test accuracy, level with the transformer at 1/200th of its size, and temperature scaling made its confidence trustworthy. It runs in the browser with ONNX Runtime Web, including a view of which parts of the tile it relied on.",
+    metric: "80% → 96% accuracy",
+    stack: ["PyTorch", "CNN", "ResNet18 / ViT", "ONNX Runtime Web", "Python"],
+    github: "https://github.com/AmanMalik2004/TerraVision",
+    demo: "https://amanmalik2004.github.io/TerraVision/",
   },
   {
     name: "GridPilot",
@@ -66,6 +67,7 @@ export const projects = [
     demo: "https://amanmalik2004.github.io/Equilibra/",
   },
   // Parked for now:
+  // { name: "LingoBridge", kind: "offline translator (NLLB-200)", github: "https://github.com/AmanMalik2004/LingoBridge" }
   // { name: "Document Q&A", kind: "RAG assistant", github: "https://github.com/AmanMalik2004/document-qa-assistant" }
   // { name: "Face Emotion Detection", kind: "CNN on FER2013, 67.6% test acc", github: "https://github.com/AmanMalik2004/Face-Emotion-Detection" }
 ];
