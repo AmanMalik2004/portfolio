@@ -16,10 +16,11 @@ export const projects = [
     kind: "cost-aware RAG gateway",
     art: "gate",
     summary:
-      "A gateway in front of RAG that serves repeat questions from an LLM-verified semantic cache, routes the rest to a small or large model by complexity, isolates tenants, and tracks cost and latency per request. Similarity-only caching served wrong answers on near-miss questions, so I added a verification stage.",
-    metric: "68% lower LLM spend",
-    stack: ["Python", "FastAPI", "ChromaDB", "Sentence-Transformers", "Groq", "Streamlit"],
-    github: "https://github.com/AmanMalik2004/tollgate",
+      "A gateway in front of RAG that reuses answers from a semantic cache and routes the rest to a small or large model. Similarity alone served wrong answers to near-miss questions, so a reused answer must pass a rule-based guard and an LLM check: 0 wrong answers on 19 trap questions with real models. Per-tenant API keys and budgets, an OpenAI-compatible API, and a live UI that prints a cost receipt for every request.",
+    metric: "0 wrong cache hits",
+    stack: ["Python", "FastAPI", "SQLite FTS5", "Sentence-Transformers", "Groq", "JavaScript"],
+    github: "https://github.com/AmanMalik2004/Tollgate",
+    demo: "https://amanmalik2004.github.io/Tollgate/",
   },
   {
     name: "ResumeLens",
@@ -34,32 +35,35 @@ export const projects = [
   },
   {
     name: "LingoBridge",
-    kind: "200-language translator",
+    kind: "offline translator",
     art: "bridge",
     summary:
-      "Translation across 200+ languages using Meta NLLB-200 through Hugging Face Transformers, with model caching for fast inference behind a Streamlit interface.",
-    metric: "200+ languages",
-    stack: ["Hugging Face", "NLLB-200", "Streamlit", "Python"],
+      "Private, offline translation with Meta's NLLB-200, laid out like a bilingual book. Text is translated sentence by sentence and rebuilt with its formatting (subtitles keep their timings), each sentence is checked for lost numbers, links or the wrong script, and corrections go into a translation memory. On FLORES-200, an int8 CTranslate2 build scored higher chrF than the original settings in all four directions tested, about 1.6× faster on a CPU.",
+    metric: "202 languages, offline",
+    stack: ["Python", "NLLB-200", "CTranslate2", "FastAPI", "FLORES-200"],
     github: "https://github.com/AmanMalik2004/LingoBridge",
   },
   {
     name: "GridPilot",
-    kind: "Q-learning navigation agent",
+    kind: "reinforcement learning agents",
     art: "grid",
     summary:
-      "Q-Learning agent built from scratch in NumPy (epsilon-greedy exploration, Bellman updates, reward shaping) with a Tkinter GUI that visualizes training, learned policies, and Q-value heatmaps.",
-    metric: "Q-Learning",
-    stack: ["Python", "NumPy", "Q-Learning", "Tkinter"],
+      "Five tabular RL agents written from scratch (Q-learning, SARSA, Expected SARSA, Double Q, Dyna-Q), each checked against the true optimum from BFS and value iteration. Potential-based reward shaping cut the episodes needed to find the shortest route from 30 to 10, and exact solving showed the original distance-penalty reward made never arriving optimal on 8 of 220 mazes. The cockpit UI runs the same Python in the browser.",
+    metric: "Live in-browser demo",
+    stack: ["Python", "NumPy", "Reinforcement learning", "Pyodide", "Canvas"],
     github: "https://github.com/AmanMalik2004/GridPilot",
+    demo: "https://amanmalik2004.github.io/GridPilot/",
   },
   {
     name: "Equilibra",
-    kind: "ML load balancer",
+    kind: "load-balancing simulator",
     art: "fan",
-    summary: "A load balancer that uses ML to route traffic intelligently rather than relying on static rules.",
-    metric: "Systems + ML",
-    stack: ["Python", "ML"],
+    summary:
+      "A discrete-event simulator that runs eight load-balancing strategies, from round robin to Peak EWMA, on identical traffic. Its learned router fits an online model per server (recursive least squares, from scratch in NumPy) to infer each server's speed from latency alone: 22% lower p95 latency than least connections on a mixed fleet over 20 seeds. It ties elsewhere and loses on heavy-tailed requests. Replayed on a mixing-desk console in the browser.",
+    metric: "22% lower p95 latency",
+    stack: ["Python", "NumPy", "Online learning", "Simulation", "Pyodide"],
     github: "https://github.com/AmanMalik2004/Equilibra",
+    demo: "https://amanmalik2004.github.io/Equilibra/",
   },
   // Parked for now:
   // { name: "Document Q&A", kind: "RAG assistant", github: "https://github.com/AmanMalik2004/document-qa-assistant" }
