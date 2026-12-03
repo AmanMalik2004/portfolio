@@ -79,6 +79,42 @@ export function useKarachiTime() {
   return karachi.format(now);
 }
 
+let scrolling = false;
+
+/** True while the page is being scrolled (and for a moment after). Cheap to call every frame. */
+export function isScrolling() {
+  return scrolling;
+}
+
+/**
+ * Puts `is-scrolling` on <html> while the page scrolls, so CSS can switch off hover effects
+ * and canvas animations can skip frames, leaving the browser free to keep scrolling smooth.
+ */
+export function useScrollingFlag(settle = 150) {
+  useEffect(() => {
+    const root = document.documentElement;
+    let timer;
+    const stop = () => {
+      scrolling = false;
+      root.classList.remove("is-scrolling");
+    };
+    const onScroll = () => {
+      if (!scrolling) {
+        scrolling = true;
+        root.classList.add("is-scrolling");
+      }
+      clearTimeout(timer);
+      timer = setTimeout(stop, settle);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(timer);
+      stop();
+    };
+  }, [settle]);
+}
+
 /**
  * Marks every [data-reveal] element with `data-in` the first time it enters the viewport.
  * An attribute rather than a class, because React rewrites `className` on re-render and would wipe it.

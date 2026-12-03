@@ -22,7 +22,9 @@ export default function Marquee() {
     let lastY = window.scrollY;
     let velocity = 0;
     let direction = 1;
-    let raf;
+    let raf = 0;
+    // Measured once (and on resize), not every frame: reading scrollWidth forces layout.
+    let half = track.scrollWidth / 2;
 
     const loop = () => {
       const y = window.scrollY;
@@ -31,14 +33,33 @@ export default function Marquee() {
       if (Math.abs(velocity) > 0.5) direction = velocity > 0 ? 1 : -1;
 
       x -= (0.55 + Math.min(Math.abs(velocity) * 0.35, 14)) * direction;
-      const half = track.scrollWidth / 2;
       if (x <= -half) x += half;
       if (x > 0) x -= half;
       track.style.transform = `translate3d(${x}px, 0, 0)`;
       raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+    const start = () => {
+      if (raf) return;
+      lastY = window.scrollY;
+      velocity = 0;
+      raf = requestAnimationFrame(loop);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    // Only run while the ticker is on screen.
+    const io = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()));
+    io.observe(track);
+    const ro = new ResizeObserver(() => (half = track.scrollWidth / 2));
+    ro.observe(track);
+
+    return () => {
+      stop();
+      io.disconnect();
+      ro.disconnect();
+    };
   }, []);
 
   const row = ITEMS.map((item, i) => (

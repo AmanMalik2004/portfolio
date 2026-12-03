@@ -120,7 +120,8 @@ body {
   z-index: 90;
   pointer-events: none;
   opacity: 0.09;
-  mix-blend-mode: multiply;
+  /* No mix-blend-mode: the noise is pure black with alpha, so normal blending gives the same pixels
+     as multiply without making the browser blend the whole page on every frame. */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 0.9s steps(3) infinite;
 }
@@ -129,6 +130,12 @@ body {
   33% { transform: translate(-37px, 21px); }
   66% { transform: translate(24px, -42px); }
   100% { transform: translate(0, 0); }
+}
+
+/* While the page is scrolling, rows sliding under a still cursor would fire their hover effects
+   (and the work preview) on every frame. Switch hover off until scrolling stops. */
+.is-scrolling main {
+  pointer-events: none;
 }
 
 /* ---------- small shared pieces ---------- */
@@ -158,13 +165,22 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
+  position: relative;
   background: var(--hot);
-  box-shadow: 0 0 0 0 rgb(var(--hot-rgb) / 0.6);
+}
+/* The ring is a scaled copy of the dot, so the pulse runs on the GPU instead of repainting every frame. */
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgb(var(--hot-rgb) / 0.6);
   animation: pulse 2s infinite;
 }
 @keyframes pulse {
-  70% { box-shadow: 0 0 0 9px rgb(var(--hot-rgb) / 0); }
-  100% { box-shadow: 0 0 0 0 rgb(var(--hot-rgb) / 0); }
+  0% { transform: scale(1); opacity: 1; }
+  70% { transform: scale(3.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
 }
 
 .scribble {
@@ -662,15 +678,23 @@ body {
   transform: rotate(180deg);
 }
 .scroll-cue i {
+  position: relative;
   display: block;
   width: 1px;
   height: 64px;
-  background: linear-gradient(var(--ink) 50%, transparent 50%) 0 0 / 1px 200%;
+  overflow: hidden;
+}
+/* A line that slides through the slot. Moved with transform so it doesn't repaint every frame. */
+.scroll-cue i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
   animation: drip 1.8s var(--ease-io) infinite;
 }
 @keyframes drip {
-  from { background-position: 0 100%; }
-  to { background-position: 0 -100%; }
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
 }
 .hero-meta,
 .scroll-cue,
@@ -1545,7 +1569,6 @@ body {
 /* Grain is dark noise multiplied in; on the dark palette flip it so it still shows. */
 [data-theme="night"] .grain {
   filter: invert(1);
-  mix-blend-mode: screen;
   opacity: 0.05;
 }
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { isScrolling } from "../hooks";
 
 // A drifting field of monospace characters behind the hero. Density comes from a few
 // overlapping sine waves; the cursor heats up the glyphs around it.
@@ -103,6 +104,7 @@ export default function GlyphField() {
     const loop = (time) => {
       raf = requestAnimationFrame(loop);
       if (time - last < 32) return; // ~30fps is plenty for this
+      if (isScrolling()) return; // let the scroll have the frame; the drift resumes once it settles
       last = time;
       draw(time);
     };

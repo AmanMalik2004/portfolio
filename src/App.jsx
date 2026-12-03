@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { prefersReducedMotion, useRevealOnScroll } from "./hooks";
+import { prefersReducedMotion, useRevealOnScroll, useScrollingFlag } from "./hooks";
 import Loader from "./components/Loader";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
@@ -26,6 +26,7 @@ function introAlreadySeen() {
 export default function App() {
   const [ready, setReady] = useState(introAlreadySeen);
   useRevealOnScroll();
+  useScrollingFlag();
 
   const finishIntro = useCallback(() => {
     try {
